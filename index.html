@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#102d2a" />
+    <meta name="description" content="A focused backgammon dice machine." />
+    <title>Backgammon Dice</title>
+    <link rel="canonical" href="https://joshpekler.github.io/backgammon-dice/" />
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <header class="masthead">
+        <a class="wordmark" href="./" aria-label="Backgammon Dice home">BACKGAMMON <em>DICE</em></a>
+        <button id="share" class="share-button" type="button">Copy link</button>
+      </header>
+
+      <section class="table" aria-labelledby="tool-title">
+        <div class="table-glow" aria-hidden="true"></div>
+        <div class="tool-intro">
+          <h1 id="tool-title">Backgammon<br /><span>Dice Machine</span></h1>
+        </div>
+
+        <div class="mode-switch" role="group" aria-label="Roll mode">
+          <button id="mode-turn" class="mode-button" type="button" aria-pressed="true">Turn</button>
+          <button id="mode-opening" class="mode-button" type="button" aria-pressed="false">Opening roll</button>
+        </div>
+
+        <section class="dice-panel" aria-label="Current dice">
+          <div id="dice-stage" class="dice-stage">
+            <div id="die-first" class="die" aria-label="First die, 3" role="img">
+              <span class="pip on"></span><span class="pip"></span><span class="pip on"></span>
+              <span class="pip"></span><span class="pip on"></span><span class="pip"></span>
+              <span class="pip on"></span><span class="pip"></span><span class="pip on"></span>
+            </div>
+            <div id="die-second" class="die" aria-label="Second die, 5" role="img">
+              <span class="pip on"></span><span class="pip"></span><span class="pip on"></span>
+              <span class="pip"></span><span class="pip on"></span><span class="pip"></span>
+              <span class="pip on"></span><span class="pip"></span><span class="pip on"></span>
+            </div>
+          </div>
+          <div class="seat-line" aria-live="polite">
+            <span id="seat-first" hidden></span>
+            <span id="seat-second" hidden></span>
+          </div>
+        </section>
+
+        <div class="roll-result">
+          <p id="result">Ready to roll</p>
+          <p id="result-detail">Roll for your turn.</p>
+        </div>
+
+        <button id="roll" class="roll-button" type="button">
+          <span id="roll-label">Roll dice</span>
+          <kbd class="roll-icon" aria-hidden="true">Space</kbd>
+        </button>
+      </section>
+
+      <section class="history-section" aria-labelledby="history-heading">
+        <div class="section-heading">
+          <div>
+            <h2 id="history-heading">Roll history</h2>
+          </div>
+          <div class="history-actions">
+            <button id="export" class="text-button" type="button" disabled>Export CSV</button>
+            <button id="new-game" class="text-button" type="button">New game</button>
+          </div>
+        </div>
+        <p id="history-empty" class="history-empty">Your rolls will collect here.</p>
+        <ol id="history-list" class="history-list" aria-live="polite"></ol>
+      </section>
+
+      <details class="method-card">
+        <summary>How this works</summary>
+        <p>Each roll uses fresh browser randomness and maps it evenly to faces one through six. This browser keeps your latest 1,000 rolls. Use Export CSV to save them. Copy link shares the tool.</p>
+      </details>
+    </main>
+
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+    <p id="announce" class="sr-only" aria-live="assertive"></p>
+    <script type="module" src="./app.mjs"></script>
+  </body>
+</html>
